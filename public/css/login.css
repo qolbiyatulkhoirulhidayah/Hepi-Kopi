@@ -1,0 +1,239 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #FFFFFF;
+    font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+}
+
+.login-container {
+    min-height: 100vh;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    padding: 0;
+}
+
+.login-card {
+    width: 100%;
+    max-width: none;
+    background: transparent;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    align-items: stretch;
+    min-height: 100vh;
+}
+
+/* Kolom kiri: menempel ke kiri, sudut kanan tumpul 14px */
+.col-left {
+    background-color: #D10101;
+    background-image: url('/images/card.svg');
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 0 14px 14px 0;
+}
+.logo img {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Kolom kanan: nempel ke kanan, atas, bawah */
+.col-right {
+    background: transparent;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 100%;
+}
+
+/* Inner wrapper dengan padding horizontal 42px */
+.col-right-inner {
+    padding: 0 42px;
+    width: 100%;
+}
+
+/* JUDUL (Nama karyawan, h3 nama user) */
+.col-right h2 {
+    font-size: 16px; /* 18-24px range */
+    font-weight: 600;
+    color: #B00000;
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+.pin-form h3 {
+    font-size: 14px; /* judul nama user yang dipilih */
+    font-weight: 700;
+    color: #D10101;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+/* SUB JUDUL / LABEL (role, placeholder, dll) */
+.user-item .role {
+    font-size: 12px; /* sub judul */
+    background: transparent;
+    padding: 0;
+    color: #5C0000;
+    font-weight: 500;
+}
+.pin-input::placeholder {
+    color: #999;
+    font-size: 12px; /* sub judul ukuran placeholder */
+}
+.input-group label {
+    font-size: 12px; /* seandainya ada label, tapi tidak dipakai */
+}
+
+/* TEKS BIASA (nama karyawan, tombol confirm) */
+.user-item .name {
+    font-weight: 600;
+    color: #5C0000;
+    font-size: 16px; /* teks biasa ukuran 16px */
+}
+.btn-confirm {
+    width: 100%;
+    background: #D10101;
+    border: none;
+    padding: 14px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px; /* tombol ukuran 16px */
+    border-radius: 40px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-confirm:hover {
+    background: #A80000;
+}
+.pin-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px; /* isi input juga teks biasa */
+    border: 1px solid #DDD0C0;
+    border-radius: 40px;
+    background: white;
+    transition: 0.2s;
+    text-align: left;
+}
+.pin-input:focus {
+    outline: none;
+    border-color: #D10101;
+    box-shadow: 0 0 0 3px rgba(209, 1, 1, 0.2);
+}
+
+/* Peringatan error (10px) */
+.error-msg {
+    background: transparent;
+    color: #D10101;
+    border: none;
+    padding: 0;
+    font-size: 10px; /* error kecil */
+    text-align: left;
+    margin: 8px 0 12px 0;
+    line-height: 1.2;
+}
+
+/* Tampilan list user item */
+.user-items {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 2rem;
+}
+
+.user-item {
+    background: #FFFFFF;
+    border: 1px solid #FFA0A0;
+    border-radius: 24px;
+    padding: 14px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    width: 100%;
+}
+
+.user-item:hover {
+    background-color: #FFE5E5;
+    border-color: #D10101;
+    transform: translateY(-2px);
+}
+
+.user-item.selected {
+    background-color: #D10101;
+    border-color: #D10101;
+}
+.user-item.selected .name,
+.user-item.selected .role {
+    color: white;
+}
+
+/* Form PIN slide up */
+.pin-form-wrapper {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.4s ease-out;
+    margin-top: 0;
+}
+.pin-form-wrapper.show {
+    max-height: 320px;
+    transition: max-height 0.4s ease-in;
+}
+.pin-form {
+    background: #FFF9F0;
+    border-radius: 8px;
+    padding: 1.5rem;
+    border: 1px solid #FFA0A0;
+    margin-top: 0.5rem;
+}
+.input-group {
+    margin-bottom: 1rem;
+}
+
+/* Responsif HP */
+@media (max-width: 768px) {
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    .col-left {
+        border-radius: 0;
+        min-height: 200px;
+    }
+    .col-right-inner {
+        padding: 0 18px;
+    }
+    .logo img {
+        max-height: 180px;
+    }
+    .pin-form-wrapper.show {
+        max-height: 280px;
+    }
+    .col-right h2 {
+        font-size: 16px;
+    }
+    .pin-form h3 {
+        font-size: 14px;
+    }
+    .user-item .name {
+        font-size: 12px;
+    }
+    .btn-confirm {
+        font-size: 14px;
+    }
+}

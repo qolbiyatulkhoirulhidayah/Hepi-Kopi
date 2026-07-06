@@ -1,0 +1,245 @@
+/* Gaya khusus untuk halaman kelola menu (produk) */
+
+.kelola-produk-container {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+.page-header h1 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #1F2937;
+    line-height: 1.4;
+}
+.btn-tambah {
+    background: #FFBCBC;
+    border: none;
+    border-radius: 40px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+.btn-tambah:hover {
+    background: #FFA0A0;
+}
+.btn-tambah img {
+    width: 18px;
+    height: 18px;
+}
+
+/* Grid produk */
+.produk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+/* Card produk */
+.produk-card {
+    background: #FFFFFF;
+    border: 1px solid #F3F4F6;
+    border-radius: 14px;
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s, opacity 0.2s;
+    box-shadow: none;
+    width: 100%;
+}
+.produk-card:hover {
+    border-color: #FDC5C5;
+    opacity: 0.85;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Tombol more */
+.card-header {
+    display: flex;
+    justify-content: flex-end;
+}
+.btn-more {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 50%;
+    transition: background 0.2s;
+}
+.btn-more:hover {
+    background: #F3F4F6;
+}
+.btn-more img {
+    width: 24px;
+    height: 24px;
+}
+
+/* Gambar produk - MENGIKUTI PERSIS DASHBOARD */
+.card-gambar {
+    display: flex;
+    justify-content: center;
+    margin: 8px 0;
+}
+.produk-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Info produk */
+.card-info-produk {
+    text-align: center;
+    margin-bottom: 12px;
+}
+.produk-nama {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: #1F2937;
+}
+.produk-harga {
+    font-size: 12px;
+    font-weight: 600;
+    color: #D10101;
+}
+
+/* Footer produk */
+.card-footer-produk {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+}
+.tag-kategori {
+    border-radius: 14px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.tag-coffee {
+    background-color: #594444;
+    color: #FFFFFF;
+}
+.tag-noncoffee {
+    background-color: #FF9494;
+    color: #1B1B1B;
+}
+.produk-stok {
+    font-size: 12px;
+    font-weight: 500;
+    color: #6B7280;
+    background: #FFFFFF;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+/* Responsif */
+@media (max-width: 768px) {
+    .produk-grid {
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 16px;
+    }
+    .produk-img {
+        width: 100px;
+        height: 100px;
+    }
+}
+
+/* ========== FILTER BAR (seperti Google Drive) ========== */
+.filter-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+}
+.filter-dropdown-container {
+    position: relative;
+}
+.filter-btn {
+    background: #FFFFFF;
+    border: #1B1B1B 1px solid;
+    border-radius: 8px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 500;
+    color: #1F2937;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+}
+.filter-btn:hover {
+    background: #E5E7EB;
+}
+.filter-dropdown-menu {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    min-width: 160px;
+    z-index: 100;
+    display: none;
+    overflow: hidden;
+}
+.filter-dropdown-menu.show {
+    display: block;
+}
+.filter-dropdown-menu div {
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.filter-dropdown-menu div:hover {
+    background: #F3F4F6;
+}
+
+/* Dropdown more (popup) */
+.card-header {
+    position: relative;
+}
+.more-dropdown {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    min-width: 100px;
+    z-index: 100;
+    display: none;
+    overflow: hidden;
+}
+.more-dropdown.show {
+    display: block;
+}
+.more-dropdown div {
+    padding: 10px 16px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.1s;
+}
+.more-dropdown div:hover {
+    background: #F3F4F6;
+}
+.more-dropdown .delete-option {
+    color: #D10101;
+}
